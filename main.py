@@ -105,13 +105,13 @@ def R(b,w,k,s,q,gp):
  for d in range(1,17):
   Nd[0]=0;al=-M-1;sc=[]
   try:
-   for mv in o:
+   for i,mv in enumerate(o):
     nb,nw,nk,nm,np=a(b,w,k,s,mv,mt,ps)
-    z=-E(nb,nw,nk,s^1,0 if mv[2]else q+1,d-1,-M-1,-al,1,nm,np);sc.append((z,mv))
+    z=-E(nb,nw,nk,s^1,0 if mv[2]else q+1,d-1,-M-1,-al,1,nm,np);sc.append((-z,i))
     if z>al:al=z
   except X:break
-  sc.sort(reverse=True);o=[mv for _,mv in sc];bt=o[0]
-  if sc[0][0]>=M-200:break
+  sc.sort();o=[o[i] for _,i in sc];bt=o[0]
+  if sc[0][0]<=200-M:break
  return bt
 def Q(pos):
  b=w=k=0
