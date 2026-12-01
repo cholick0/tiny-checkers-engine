@@ -1,15 +1,15 @@
 import json as j,os,urllib.request as r
 M=1e5;K=250;X=StopIteration
-A=[s>>2 for s in range(32)];B=[(s&3)*2+(s//4)%2 for s in range(32)]
-J=[[(-1,-1)]*4 for _ in range(32)]
-for s in range(32):
+Z=range(32);A=[s>>2 for s in Z];B=[(s&3)*2+(s//4)%2 for s in Z]
+J=[[(-1,-1)]*4 for _ in Z]
+for s in Z:
  u,v=A[s],B[s]
  for d in range(4):
   a=(d&~1)-1;b=d%2*2-1;x,y=u+2*a,v+2*b
   if 0<=u+a<8 and 0<=v+b<8:J[s][d]=((x*4+(y-x%2)//2)if 0<=x<8 and 0<=y<8 else-1,(u+a)*4+(v+b-(u+a)%2)//2)
 W=[15<<28,15]
-N=[[0,0,2,4,7,11,16,0][A[s]]+(3 if 2<=A[s]<=5 and 2<=B[s]<=5 else 0)-(B[s]in(0,7))+(8*(A[s]==0 and B[s]>0))for s in range(32)]
-G=[3*(min(B[s],7-B[s])+min(A[s],7-A[s]))-6 for s in range(32)]
+N=[[0,0,2,4,7,11,16,0][A[s]]+(3 if 2<=A[s]<=5 and 2<=B[s]<=5 else 0)-(B[s]in(0,7))+(8*(B[s]in(2,6))+4*(B[s]==4))*(A[s]==0)for s in Z]
+G=[3*(min(B[s],7-B[s])+min(A[s],7-A[s]))-6 for s in Z]
 Y=((2,3),(0,1),range(4))
 def V(b,w,k):
  m=p=0;z=b|w
