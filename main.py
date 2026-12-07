@@ -67,7 +67,7 @@ def a(b,w,k,s,m,mt,ps):
 T={};L={};H={};Nd=[0,0]
 def E(b,w,k,s,q,d,al,be,p,mt,ps):
  Nd[0]+=1
- if Nd[0]>=1e4:raise X
+ if Nd[0]>=8e3:raise X
  if q>=40:return 0
  if d<=0 and not C(b,w,k,s):return 0 if Nd[1]+p>=400 else(mt+ps+int(mt*(24-(b|w).bit_count())/96))*(-1 if s else 1)
  v=g(b,w,k,s)
